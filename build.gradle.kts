@@ -50,8 +50,11 @@ dependencies {
     // Thymeleaf Security: HTML에서 sec:authorize 등 보안 태그 사용 (2차에서 사용)
     implementation("org.thymeleaf.extras:thymeleaf-extras-springsecurity6:3.1.1.RELEASE")
 
-    // 테스트
+    // 테스트 프레임워크
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+
+    // H2: 테스트 전용 인메모리 DB (테스트 실행 시에만 사용, 실제 앱에는 MySQL 사용)
+    testRuntimeOnly("com.h2database:h2")
 }
 
 tasks.withType<Test> {
