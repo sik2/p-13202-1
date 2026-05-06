@@ -41,14 +41,14 @@ dependencies {
     // MySQL Driver: MySQL 연결용 JDBC 드라이버
     runtimeOnly("com.mysql:mysql-connector-j")
 
-    // Validation: @NotEmpty, @Size 등 입력값 검증 (2차에서 사용)
-    implementation("org.springframework.boot:spring-boot-starter-validation")
-
-    // Spring Security: 로그인/로그아웃/인증 (2차에서 사용)
-    implementation("org.springframework.boot:spring-boot-starter-security")
-
-    // Thymeleaf Security: HTML에서 sec:authorize 등 보안 태그 사용 (2차에서 사용)
-    implementation("org.thymeleaf.extras:thymeleaf-extras-springsecurity6:3.1.1.RELEASE")
+//    // Validation: @NotEmpty, @Size 등 입력값 검증 (2차에서 사용)
+//    implementation("org.springframework.boot:spring-boot-starter-validation")
+//
+//    // Spring Security: 로그인/로그아웃/인증 (2차에서 사용)
+//    implementation("org.springframework.boot:spring-boot-starter-security")
+//
+//    // Thymeleaf Security: HTML에서 sec:authorize 등 보안 태그 사용 (2차에서 사용)
+//    implementation("org.thymeleaf.extras:thymeleaf-extras-springsecurity6:3.1.1.RELEASE")
 
     // 테스트 프레임워크
     testImplementation("org.springframework.boot:spring-boot-starter-test")
