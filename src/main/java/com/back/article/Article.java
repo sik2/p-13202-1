@@ -1,5 +1,6 @@
 package com.back.article;
 
+import com.back.user.SiteUser;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,4 +21,7 @@ public class Article {
     private String content;
 
     private LocalDateTime createdDate;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private SiteUser author;
 }
