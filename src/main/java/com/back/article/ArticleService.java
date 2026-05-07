@@ -1,5 +1,6 @@
 package com.back.article;
 
+import com.back.user.SiteUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -8,24 +9,19 @@ import java.util.List;
 import java.util.Optional;
 
 @RequiredArgsConstructor
-// final 필드(articleRepository)를 파라미터로 받는 생성자를 Lombok이 자동 생성
-// → 스프링이 ArticleRepository Bean을 자동으로 주입해줌 (의존성 주입)
 @Service
-// 이 클래스를 스프링 서비스 Bean으로 등록
 public class ArticleService {
+
     private final ArticleRepository articleRepository;
 
-    // 전체 게시글 목록 조회
+    // 전체 목록 조회 (검색어 없을 때)
     public List<Article> getList() {
         return articleRepository.findAll();
-        // SQL: SELECT * FROM article
     }
 
-    // 특정 게시글 1개 조회
+    // 단건 조회
     public Article getArticle(Integer id) {
         Optional<Article> oa = articleRepository.findById(id);
-        // findById()는 값이 있을 수도 없을 수도 있으므로 Optional로 반환
-
         if (oa.isPresent()) {
             return oa.get();
         } else {
@@ -33,13 +29,36 @@ public class ArticleService {
         }
     }
 
-    // 게시글 저장
-    public void create(String title, String content) {
+    // author 파라미터 추가 (1차의 create 메서드를 이것으로 교체)
+    public void create(String title, String content, SiteUser author) {
         Article article = new Article();
         article.setTitle(title);
         article.setContent(content);
-        article.setCreatedDate(LocalDateTime.now()); // 현재 시간 자동 저장
+        article.setCreatedDate(LocalDateTime.now());
+        article.setAuthor(author);  // 작성자 설정
         articleRepository.save(article);
-        // SQL: INSERT INTO article (title, content, created_date) VALUES (?, ?, ?)
+    }
+
+    // 게시글 수정
+    public void modify(Article article, String title, String content) {
+        article.setTitle(title);
+        article.setContent(content);
+        // createdDate는 수정하지 않음 (원본 작성일 유지)
+        articleRepository.save(article);
+        // article.id가 있으므로 UPDATE 실행
+    }
+
+    // 게시글 삭제
+    public void delete(Article article) {
+        articleRepository.delete(article);
+        // SQL: DELETE FROM article WHERE id = ?
+    }
+
+    // 검색 (키워드가 있으면 검색, 없으면 전체 목록)
+    public List<Article> getList(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            return articleRepository.findAll();  // 검색어 없음 → 전체
+        }
+        return articleRepository.findAllByKeyword(keyword);  // 검색어 있음 → 검색 결과
     }
 }
