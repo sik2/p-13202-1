@@ -1,0 +1,57 @@
+<html layout:decorate="~{layout}">
+<div layout:fragment="content" class="container my-3">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <h2 class="mb-4 text-center">로그인</h2>
+
+            <form th:action="@{/user/login}" method="post">
+
+                <!-- 로그인 실패 시 Spring Security가 ?error 파라미터를 URL에 추가 -->
+                <div th:if="${param.error}" class="alert alert-danger">
+                    아이디 또는 비밀번호가 올바르지 않습니다.
+                </div>
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">아이디</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           class="form-control"
+                           placeholder="아이디를 입력하세요">
+                    <!--
+                        ⚠️ 중요: name="username" 이어야 합니다.
+                        Spring Security가 "username" 이라는 이름의 파라미터를 찾기 때문입니다.
+                        다른 이름을 쓰면 로그인이 동작하지 않습니다.
+                    -->
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">비밀번호</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           class="form-control"
+                           placeholder="비밀번호를 입력하세요">
+                    <!--
+                        ⚠️ 중요: name="password" 이어야 합니다.
+                    -->
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">로그인</button>
+                </div>
+
+                <div class="text-center mt-3">
+                    계정이 없으신가요?
+                    <a th:href="@{/user/register}">회원가입</a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+</html>
