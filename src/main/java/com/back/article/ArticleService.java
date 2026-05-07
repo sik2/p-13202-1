@@ -12,8 +12,14 @@ import java.util.Optional;
 public class ArticleService {
     private final ArticleRepository articleRepository;
 
-    public Article save(Article article) {
-        return articleRepository.save(article);
+    public void save(Article article) {
+        articleRepository.save(article);
+    }
+
+    public void modify(Article article, String title, String content) {
+        article.setTitle(title);
+        article.setContent(content);
+        articleRepository.save(article);
     }
 
     public List<Article> findAll() {
@@ -22,7 +28,7 @@ public class ArticleService {
 
     public Article findById(int id) {
         Optional<Article> article = articleRepository.findById(id);
-        if(article.isPresent()) {
+        if (article.isPresent()) {
             return article.get();
         } else {
             throw new RuntimeException("Article not found by id : " + id);

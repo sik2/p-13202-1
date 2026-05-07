@@ -1,12 +1,10 @@
 package com.back.article;
 
-import jakarta.websocket.server.PathParam;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -27,19 +25,31 @@ public class ArticleController {
         return "article_create";
     }
 
+    @GetMapping("/modify/{id}")
+    public String modify(Model model, @PathVariable int id) {
+        Article article = articleService.findById(id);
+        model.addAttribute(article);
+        return "article_modify";
+    }
+
     @PostMapping("/create")
     public String createArticle(@RequestParam String title, @RequestParam String content) {
         Article article = new Article();
         article.setTitle(title);
         article.setContent(content);
-        article.setCreateDate(LocalDateTime.now());
         articleService.save(article);
 
         return "redirect:/article/list";
     }
 
+    @PostMapping("/modify/{id}")
+    public String modifyArticle(@PathVariable int id, @RequestParam String title, @RequestParam String content) {
+        articleService.modify(articleService.findById(id), title, content);
+        return "redirect:/article/detail/{id}";
+    }
+
     @GetMapping("/detail/{id}")
-    public String detail(Model model, @PathVariable int id){
+    public String detail(Model model, @PathVariable int id) {
         Article article = articleService.findById(id);
         model.addAttribute(article);
         return "article_detail";

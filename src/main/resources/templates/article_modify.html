@@ -1,0 +1,27 @@
+<div>
+    <h2>게시물 작성</h2>
+
+    <form th:action="@{/article/modify/{id}(id=${article.id})}" method="post">
+        <div>
+            <label for="title">제목</label>
+            <input type="text"
+                   id="title"
+                   name="title"
+                   th:value="${article.title}"
+                   required>
+        </div>
+
+        <div>
+            <label for="content">내용</label>
+            <input id="content"
+                   name="content"
+                   th:value="${article.content}"
+                   required>
+        </div>
+
+        <div>
+            <button type="submit" class="submit-btn">게시물 수정</button>
+            <button type="button" class="cancel-btn" onclick="history.back()">취소</button>
+        </div>
+    </form>
+</div>

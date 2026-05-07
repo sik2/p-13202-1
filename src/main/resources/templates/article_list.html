@@ -11,7 +11,7 @@
         </thead>
         <tbody>
         <tr th:each="article, items : ${articleList}">
-            <td th:text="${items.count}"></td>
+            <td th:text="${article.id}"></td>
             <td>
                 <a th:href="@{|/article/detail/${article.id}|}" th:text="${article.title}"></a>
             </td>
