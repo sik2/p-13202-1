@@ -22,6 +22,10 @@ public class ArticleService {
         articleRepository.save(article);
     }
 
+    public void delete(int id) {
+        articleRepository.deleteById(id);
+    }
+
     public List<Article> findAll() {
         return articleRepository.findAll();
     }

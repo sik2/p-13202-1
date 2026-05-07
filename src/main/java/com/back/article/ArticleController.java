@@ -32,6 +32,13 @@ public class ArticleController {
         return "article_modify";
     }
 
+    @GetMapping("/detail/{id}")
+    public String detail(Model model, @PathVariable int id) {
+        Article article = articleService.findById(id);
+        model.addAttribute(article);
+        return "article_detail";
+    }
+
     @PostMapping("/create")
     public String createArticle(@RequestParam String title, @RequestParam String content) {
         Article article = new Article();
@@ -48,10 +55,9 @@ public class ArticleController {
         return "redirect:/article/detail/{id}";
     }
 
-    @GetMapping("/detail/{id}")
-    public String detail(Model model, @PathVariable int id) {
-        Article article = articleService.findById(id);
-        model.addAttribute(article);
-        return "article_detail";
+    @PostMapping("/delete/{id}")
+    public String deleteArticle(@PathVariable int id) {
+        articleService.delete(id);
+        return "redirect:/article/list";
     }
 }
