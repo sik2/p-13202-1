@@ -1,0 +1,45 @@
+package com.spring_mission_v2.article.controller;
+
+import com.spring_mission_v2.article.entity.Article;
+import com.spring_mission_v2.article.service.ArticleService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
+
+@Controller
+@RequiredArgsConstructor
+public class ArticleController {
+    private final ArticleService articleService;
+
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/article/list";
+    }
+
+    @GetMapping("/article/list")
+    public String list(Model model) {
+
+        List<Article> articleList = articleService.findAll();
+
+        model.addAttribute("articleList", articleList);
+
+        return "article_list";
+    }
+
+    @GetMapping("/article/create")
+    public String createForm() {
+        return "article_create";
+    }
+
+    @PostMapping("/article/write")
+    public String create(@RequestParam("content")String content, @RequestParam("author") String author) {
+        articleService.create(content,author);
+        return "redirect:/article/list";
+    }
+
+}

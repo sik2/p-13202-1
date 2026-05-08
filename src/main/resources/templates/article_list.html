@@ -1,0 +1,19 @@
+<div>
+    <table>
+        <tr>
+            <th>내용</th>
+            <th>작가</th>
+            <th>작성일</th>
+        </tr>
+        <tr th:each="e : ${articleList}">
+            <td th:text="${e.content}"></td>
+            <td th:text="${e.author}"></td>
+            <td th:text="${e.createDate}"></td>
+        </tr>
+    </table>
+</div>
+
+
+<div>
+    <a href="/article/create">글쓰기</a>
+</div>
