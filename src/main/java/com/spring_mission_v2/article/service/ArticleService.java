@@ -23,4 +23,9 @@ public class ArticleService {
         return articleRepository.findAll();
     }
 
+    public Article findById(long id) {
+        return articleRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("해당 명언을 찾을 수 없습니다."));
+    }
+
 }

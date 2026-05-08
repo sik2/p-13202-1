@@ -2,13 +2,9 @@
     <table>
         <tr>
             <th>내용</th>
-            <th>작가</th>
-            <th>작성일</th>
         </tr>
         <tr th:each="e : ${articleList}">
-            <td th:text="${e.content}"></td>
-            <td th:text="${e.author}"></td>
-            <td th:text="${e.createDate}"></td>
+            <td><a th:href="@{|/article/detail/${e.id}|}" th:text="${e.content}"></a></td>
         </tr>
     </table>
 </div>
