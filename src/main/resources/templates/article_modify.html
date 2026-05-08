@@ -1,0 +1,16 @@
+<div>
+    <form th:action="@{|/article/update/${article.id}|}" method="POST">
+        <input type="text"
+                id="content"
+                name="content"
+                placeholder="수정할 명언의 내용을 입력해주세요"
+                th:value="${article.content}">
+        <input type="text"
+                id="author"
+                name="author"
+                placeholder="수정할 명언의 작가를 입력해주세요"
+                th:value="${article.author}">
+        <button type="submit">수정완료</button>
+    </form>
+    <a th:href="@{|/article/detail/${article.id}|}">돌아가기</a>
+</div>

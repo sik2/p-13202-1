@@ -28,4 +28,8 @@ public class ArticleService {
                 .orElseThrow(() -> new IllegalArgumentException("해당 명언을 찾을 수 없습니다."));
     }
 
+    public void update(Article article, String content, String author) {
+        article.modify(content, author);
+        articleRepository.save(article);
+    }
 }

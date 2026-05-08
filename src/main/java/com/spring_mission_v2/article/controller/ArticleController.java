@@ -53,4 +53,26 @@ public class ArticleController {
         return "article_detail";
     }
 
+    @GetMapping("/article/modify/{id}")
+    public String modifiedForm(@PathVariable long id, Model model) {
+
+        Article article = articleService.findById(id);
+
+        model.addAttribute("article", article);
+
+        return "article_modify";
+    }
+
+    @PostMapping("/article/update/{id}")
+    public String modify(@PathVariable long id,
+                         @RequestParam("content") String content,
+                         @RequestParam("author") String author) {
+
+        Article article = articleService.findById(id);
+        articleService.update(article, content, author);
+        return "redirect:/article/detail/%d".formatted(id);
+    }
+
+
+
 }

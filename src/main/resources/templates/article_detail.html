@@ -1,9 +1,15 @@
-
+<div>
+    <a href="/article/list">로고</a>
+</div>
 <div>
     <h2 th:text="${article.author}"></h2>
     <p th:text="${article.content}"></p>
     <p th:text="${article.createDate}"></p>
 </div>
 <div>
-    <a href="/article/list">목록으로</a>
+    <a th:href="@{|/article/modify/${article.id}|}">수정</a>
+    <form th:action="@{|/article/delete/${article.id}|}" method="POST">
+        <button type="submit">삭제</button>
+    </form>
 </div>
+
