@@ -73,6 +73,14 @@ public class ArticleController {
         return "redirect:/article/detail/%d".formatted(id);
     }
 
+    @PostMapping("/article/delete/{id}")
+    public String delete(@PathVariable long id) {
+        Article article = articleService.findById(id);
+
+        articleService.delete(article);
+
+        return "redirect:/article/list";
+    }
 
 
 }

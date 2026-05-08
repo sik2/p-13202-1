@@ -32,4 +32,8 @@ public class ArticleService {
         article.modify(content, author);
         articleRepository.save(article);
     }
+
+    public void delete(Article article) {
+        articleRepository.delete(article);
+    }
 }
