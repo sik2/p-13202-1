@@ -30,7 +30,9 @@
             <div class="d-flex align-items-center" sec:authorize="isAuthenticated()">                 <!-- 현재 로그인한 사용자 username 표시 -->
                 <span class="navbar-text me-1 text-white"
                       sec:authentication="name"></span>
-                <a class="nav-link px-2" href="/user/logout">로그아웃</a>
+                <form th:action="@{/user/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-link nav-link px-2 text-white">로그아웃</button>
+                </form>
             </div>
 
         </div>
