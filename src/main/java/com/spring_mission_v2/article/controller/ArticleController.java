@@ -29,7 +29,7 @@ public class ArticleController {
 
         model.addAttribute("articleList", articleList);
 
-        return "article_list";
+        return "/article/article_list";
     }
 
     @GetMapping("/article/create")
@@ -50,7 +50,7 @@ public class ArticleController {
 
         model.addAttribute("article", article);
 
-        return "article_detail";
+        return "/article/article_detail";
     }
 
     @GetMapping("/article/modify/{id}")
@@ -60,7 +60,7 @@ public class ArticleController {
 
         model.addAttribute("article", article);
 
-        return "article_modify";
+        return "/article/article_modify";
     }
 
     @PostMapping("/article/update/{id}")

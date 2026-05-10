@@ -1,3 +1,4 @@
+<div th:replace="~{fragments/header :: siteHeader}"></div>
 <div>
     <form th:action="@{|/article/update/${article.id}|}" method="POST">
         <input type="text"
