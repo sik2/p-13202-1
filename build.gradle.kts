@@ -55,6 +55,7 @@ dependencies {
 
     // Spring Boot 4.x: MockMvc, @AutoConfigureMockMvc 사용 시 필요
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    runtimeOnly("com.h2database:h2")
 
     // H2: 테스트 전용 인메모리 DB (테스트 실행 시에만 사용, 실제 앱에는 MySQL 사용)
     testRuntimeOnly("com.h2database:h2")
