@@ -25,11 +25,13 @@ public class ArticleController {
     }
 
     @GetMapping("/article/list")
-    public String list(Model model) {
+    public String list(@RequestParam(value="keyword", defaultValue="")String keyword, Model model) {
 
-        List<Article> articleList = articleService.findAll();
+
+        List<Article> articleList = keyword.isBlank() ? articleService.findAll() : articleService.findByKeyword(keyword);
 
         model.addAttribute("articleList", articleList);
+        model.addAttribute("keyword", keyword);
 
         return "/article/article_list";
     }
@@ -87,6 +89,8 @@ public class ArticleController {
 
         return "redirect:/article/list";
     }
+
+
 
 
 }

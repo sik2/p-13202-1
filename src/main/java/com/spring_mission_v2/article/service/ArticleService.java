@@ -52,4 +52,8 @@ public class ArticleService {
     public long count() {
         return articleRepository.count();
     }
+
+    public List<Article> findByKeyword(String keyword) {
+        return articleRepository.findByContentContainingOrAuthorContaining(keyword, keyword);
+    }
 }
