@@ -18,10 +18,10 @@ public class SecurityConfig {
                 (authorizeHttpRequests) -> authorizeHttpRequests
                         .requestMatchers("/**").permitAll())
                 .formLogin((formLogin) -> formLogin
-                        .loginPage("/user/login")
+                        .loginPage("/members/login")
                         .defaultSuccessUrl("/"))
                 .logout((logout) -> logout
-                        .logoutUrl("/user/logout")
+                        .logoutUrl("/members/logout")
                         .logoutSuccessUrl("/")
                         .invalidateHttpSession(true))
         ;
