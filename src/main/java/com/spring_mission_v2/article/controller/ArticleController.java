@@ -2,7 +2,9 @@ package com.spring_mission_v2.article.controller;
 
 import com.spring_mission_v2.article.entity.Article;
 import com.spring_mission_v2.article.service.ArticleService;
+import com.spring_mission_v2.global.security.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,12 +36,14 @@ public class ArticleController {
 
     @GetMapping("/article/create")
     public String createForm() {
-        return "article_create";
+        return "/article/article_create";
     }
 
     @PostMapping("/article/write")
-    public String create(@RequestParam("content")String content, @RequestParam("author") String author) {
-        articleService.create(content,author);
+    public String create(@RequestParam("content")String content,
+                         @RequestParam("author") String author,
+                         @AuthenticationPrincipal CustomUserDetails userDetails) {
+        articleService.create(content,author, userDetails.getMember());
         return "redirect:/article/list";
     }
 
@@ -64,20 +68,22 @@ public class ArticleController {
     }
 
     @PostMapping("/article/update/{id}")
-    public String modify(@PathVariable long id,
+    public String modify(@AuthenticationPrincipal CustomUserDetails userDetails,
+                         @PathVariable long id,
                          @RequestParam("content") String content,
                          @RequestParam("author") String author) {
 
         Article article = articleService.findById(id);
-        articleService.update(article, content, author);
+        articleService.update(article, content, author, userDetails.getMember());
         return "redirect:/article/detail/%d".formatted(id);
     }
 
     @PostMapping("/article/delete/{id}")
-    public String delete(@PathVariable long id) {
+    public String delete(@AuthenticationPrincipal CustomUserDetails userDetails,
+                         @PathVariable long id) {
         Article article = articleService.findById(id);
 
-        articleService.delete(article);
+        articleService.delete(article, userDetails.getMember());
 
         return "redirect:/article/list";
     }

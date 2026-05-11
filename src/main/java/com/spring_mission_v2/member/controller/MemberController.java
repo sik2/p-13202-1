@@ -9,10 +9,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
@@ -25,18 +22,20 @@ public class MemberController {
 
     //로그인 페이지 요청 (로그인 처리 Post 요청을 security가 가로채서 해결!)
     @GetMapping("/login")
-    public String loginForm() {
+    public String loginForm(@RequestParam(value="error", required = false) String error, Model model) {
+
+        if(error != null) {
+            model.addAttribute("loginError", "아이디 또는 비밀번호가 올바르지 않습니다.");
+        }
+
         return "/member/member_login";
     }
-
-
 
     //회원가입 페이지 요청
     @GetMapping("/join")
     public String joinForm(@ModelAttribute("dto") RegisterDTO dto) {
         return "/member/member_join";
     }
-
 
     //회원가입 처리
     @PostMapping("/create")

@@ -24,12 +24,13 @@ public class SecurityConfig {
                         .requestMatchers("/article/list", "/article/detail/**").permitAll()
                         .requestMatchers("/article/create", "/article/write", "/article/modify/**",
                                 "/article/update/**", "/article/delete/**").authenticated()
-//                        .anyRequest().permitAll()
+                        .anyRequest().permitAll()
                 )
                 .formLogin(form -> form
                         .loginPage("/member/login")
                         .loginProcessingUrl("/member/login")
                         .defaultSuccessUrl("/article/list", true)
+                        .failureUrl("/member/login?error=true")
                         .permitAll())
                 .logout(logout -> logout
                         .logoutUrl("/member/logout")

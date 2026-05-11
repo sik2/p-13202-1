@@ -12,7 +12,7 @@ public class GlobalModelAttribute {
     @ModelAttribute
     public void addLoginMember(Model model, @AuthenticationPrincipal CustomUserDetails userDetails) {
         if(userDetails != null) {
-            model.addAttribute("loginNickname", userDetails.getMember().getNickname());
+            model.addAttribute("loginUser", userDetails.getMember());
         }
     }
 }

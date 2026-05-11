@@ -16,7 +16,6 @@ public class CustomUserDetails extends User {
         super(member.getUsername(),
                 member.getPassword(),
                 List.of(new SimpleGrantedAuthority(member.getRole())));
-
         this.member = member;
     }
 
