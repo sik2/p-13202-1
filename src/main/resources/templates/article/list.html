@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 목록</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .navbar {
+            background: #fff;
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        .navbar-logo { font-size: 20px; font-weight: 700; color: #4f8ef7; text-decoration: none; }
+        .navbar-menu { display: flex; gap: 12px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a th:href="@{/}" class="navbar-logo">📋 게시판</a>
+    <div class="navbar-menu">
+        <th:block th:if="${#authentication == null or #authentication.name == 'anonymousUser'}">
+            <a th:href="@{/user/login}" class="btn btn-secondary">로그인</a>
+            <a th:href="@{/user/signup}" class="btn btn-primary">회원가입</a>
+        </th:block>
+        <th:block th:if="${#authentication != null and #authentication.name != 'anonymousUser'}">
+            <b th:text="${nickname}"></b>님
+            <a th:href="@{/user/logout}" class="btn btn-secondary">로그아웃</a>
+        </th:block>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>게시글 목록</h1>
+        <sec:authorize access="isAuthenticated()">
+            <a th:href="@{/article/create}" class="btn btn-primary">+ 등록</a>
+        </sec:authorize>
+    </div>
+
+    <div class="card">
+        <table th:if="${#lists.size(articles) > 0}">
+            <thead>
+            <tr>
+                <th style="width: 80px;">번호</th>
+                <th>제목</th>
+                <th style="width: 120px;">작성자</th>
+                <th style="width: 160px;">작성일</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="article : ${articles}"
+                th:onclick="|location.href='@{/article/detail/{id}(id=${article.id})}'|">
+                <td><span class="badge-id" th:text="${article.id}"></span></td>
+                <td class="title-cell">
+                    <a th:href="@{/article/detail/{id}(id=${article.id})}"
+                       th:text="${article.title}"></a>
+                </td>
+                <td th:text="${article.author != null ? article.author.nickname : ''}"></td>
+                <td th:text="${#temporals.format(article.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="empty-state" th:if="${#lists.size(articles) == 0}">
+            <p>등록된 게시글이 없습니다.</p>
+        </div>
+    </div>
+
+    <!-- 검색 -->
+    <div style="margin-top: 20px; display: flex; gap: 8px;">
+        <input type="text" id="keyword" placeholder="검색어를 입력하세요"
+               style="flex:1; padding:10px 16px; border:1.5px solid #dde1e7; border-radius:8px; font-size:14px;">
+        <button class="btn btn-primary" onclick="search()">검색</button>
+    </div>
+</div>
+
+<script>
+    function search() {
+        const keyword = document.getElementById('keyword').value;
+        location.href = '/article/list?keyword=' + keyword;
+    }
+</script>
+</body>
+</html>

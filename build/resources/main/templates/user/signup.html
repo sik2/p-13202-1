@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>회원가입</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .navbar { background:#fff; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-bottom:20px; }
+        .navbar-logo { font-size:20px; font-weight:700; color:#4f8ef7; text-decoration:none; }
+        .navbar-menu { display:flex; gap:12px; }
+        .error-msg { color:#e74c3c; font-size:13px; margin-bottom:16px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a th:href="@{/}" class="navbar-logo">📋 게시판</a>
+    <div class="navbar-menu">
+        <th:block th:if="${#authentication == null or #authentication.name == 'anonymousUser'}">
+            <a th:href="@{/user/login}" class="btn btn-secondary">로그인</a>
+            <a th:href="@{/user/signup}" class="btn btn-primary">회원가입</a>
+        </th:block>
+        <th:block th:if="${#authentication != null and #authentication.name != 'anonymousUser'}">
+            <b th:text="${#authentication.name}"></b>님
+            <a th:href="@{/user/logout}" class="btn btn-secondary">로그아웃</a>
+        </th:block>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>👤 회원가입</h1>
+    </div>
+    <div class="form-card">
+        <p class="error-msg" th:if="${error}" th:text="${error}"></p>
+        <form th:action="@{/user/signup}" method="post">
+            <div class="form-group">
+                <label for="username">아이디</label>
+                <input type="text" id="username" name="username" placeholder="아이디를 입력하세요" required>
+            </div>
+            <div class="form-group">
+                <label for="nickname">닉네임</label>
+                <input type="text" id="nickname" name="nickname" placeholder="닉네임을 입력하세요" required>
+            </div>
+            <div class="form-group">
+                <label for="password">비밀번호</label>
+                <input type="password" id="password" name="password" placeholder="비밀번호를 입력하세요" required>
+            </div>
+            <div class="form-group">
+                <label for="passwordConfirm">비밀번호 확인</label>
+                <input type="password" id="passwordConfirm" name="passwordConfirm" placeholder="비밀번호를 다시 입력하세요" required>
+            </div>
+            <div class="form-actions">
+                <a th:href="@{/user/login}" class="btn btn-secondary">취소</a>
+                <button type="submit" class="btn btn-primary">가입하기</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 등록</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .navbar { background:#fff; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-bottom:20px; }
+        .navbar-logo { font-size:20px; font-weight:700; color:#4f8ef7; text-decoration:none; }
+        .navbar-menu { display:flex; gap:12px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a th:href="@{/}" class="navbar-logo">📋 게시판</a>
+    <div class="navbar-menu">
+        <th:block th:if="${#authentication == null or #authentication.name == 'anonymousUser'}">
+            <a th:href="@{/user/login}" class="btn btn-secondary">로그인</a>
+            <a th:href="@{/user/signup}" class="btn btn-primary">회원가입</a>
+        </th:block>
+        <th:block th:if="${#authentication != null and #authentication.name != 'anonymousUser'}">
+            <b th:text="${#authentication.name}"></b>님
+            <a th:href="@{/user/logout}" class="btn btn-secondary">로그아웃</a>
+        </th:block>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>✏️ 게시글 등록</h1>
+    </div>
+    <div class="form-card">
+        <form th:action="@{/article/create}" method="post">
+            <div class="form-group">
+                <label for="title">제목</label>
+                <input type="text" id="title" name="title" placeholder="제목을 입력하세요" required maxlength="200">
+            </div>
+            <div class="form-group">
+                <label for="content">내용</label>
+                <textarea id="content" name="content" placeholder="내용을 입력하세요" required></textarea>
+            </div>
+            <div class="form-actions">
+                <a th:href="@{/article/list}" class="btn btn-secondary">취소</a>
+                <button type="submit" class="btn btn-primary">등록하기</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
