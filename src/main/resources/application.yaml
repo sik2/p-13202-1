@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: article-board   # 프로젝트 이름
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/article_board?useUnicode=true&characterEncoding=utf8&autoReconnect=true&serverTimezone=Asia/Seoul&useSSL=false&allowPublicKeyRetrieval=true
+    #    ↑ localhost:3306  → 내 컴퓨터의 MySQL (기본 포트 3306)
+    #      article_board   → 위에서 만든 DB 이름
+    #      useUnicode=true → 한글 깨짐 방지
+    #      serverTimezone  → 서버 시간대를 한국(Asia/Seoul)으로 설정
+    #      useSSL=false    → 로컬 개발에서 SSL 비활성화
+    username: root
+    password: 1234   # 본인 MySQL 비밀번호 입력 (없으면 빈칸)
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      #  update: 엔티티 변경분만 DB에 반영, 기존 데이터는 유지
+      #  create: 앱 시작 때마다 테이블 새로 생성 (데이터 전부 삭제됨 - 주의!)
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        # format_sql: 출력되는 SQL을 보기 좋게 들여쓰기 해서 표시

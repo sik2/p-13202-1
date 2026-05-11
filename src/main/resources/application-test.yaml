@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb;MODE=MySQL
+    # mem:testdb → 메모리 안에만 존재하는 임시 DB (이름은 testdb)
+    # MODE=MySQL → MySQL 문법과 최대한 호환되게 동작
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+      # create-drop: 테스트 시작 시 테이블 생성, 테스트 종료 시 테이블 삭제
+      # → 매 테스트마다 깨끗한 상태로 시작 가능
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect

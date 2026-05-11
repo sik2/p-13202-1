@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/article_board?useUnicode=true&characterEncoding=utf8&autoReconnect=true&serverTimezone=Asia/Seoul&useSSL=false
+    #    ↑ localhost:3306  → 내 컴퓨터의 MySQL (기본 포트 3306)
+    #      article_board   → 위에서 만든 DB 이름
+    username: root
+    password: 1234   # 본인 MySQL 비밀번호 입력 (없으면 빈칸)
+
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect

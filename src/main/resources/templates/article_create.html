@@ -1,0 +1,41 @@
+<html layout:decorate="~{layout}">
+<div layout:fragment="content" class="container my-3">
+
+    <h2 class="mb-3">게시글 등록</h2>
+
+    <!--
+        th:object="${articleForm}": Controller의 ArticleForm 파라미터와 바인딩
+        → @Valid 검증 에러를 폼에 표시하려면 th:object + th:field 방식이 필요
+    -->
+    <form th:action="@{/article/create}" th:object="${articleForm}" method="post">
+
+        <div class="mb-3">
+            <label for="title" class="form-label">제목</label>
+            <input type="text" th:field="*{title}" class="form-control"
+                   th:classappend="${#fields.hasErrors('title')} ? 'is-invalid'">
+            <!--
+                th:field="*{title}": articleForm.title 필드와 자동 연결
+                → id="title", name="title", value=현재값 이 자동으로 설정됨
+                th:classappend: 에러가 있으면 'is-invalid' 클래스 추가 (빨간 테두리)
+            -->
+            <div class="invalid-feedback" th:errors="*{title}"></div>
+            <!--
+                th:errors="*{title}": title 필드의 에러 메시지 표시
+                에러가 없으면 이 div 자체가 표시 안 됨
+            -->
+        </div>
+
+        <div class="mb-3">
+            <label for="content" class="form-label">내용</label>
+            <textarea th:field="*{content}" class="form-control" rows="10"
+                      th:classappend="${#fields.hasErrors('content')} ? 'is-invalid'"></textarea>
+            <div class="invalid-feedback" th:errors="*{content}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">저장</button>
+        <a th:href="@{/article/list}" class="btn btn-secondary ms-2">취소</a>
+
+    </form>
+
+</div>
+</html>
