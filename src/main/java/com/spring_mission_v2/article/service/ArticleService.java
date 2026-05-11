@@ -36,4 +36,8 @@ public class ArticleService {
     public void delete(Article article) {
         articleRepository.delete(article);
     }
+
+    public long count() {
+        return articleRepository.count();
+    }
 }

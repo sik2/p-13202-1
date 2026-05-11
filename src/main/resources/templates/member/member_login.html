@@ -6,10 +6,11 @@
                name="username"
                id="username"
                placeholder="아이디를 입력하세요">
-        <input type="text"
+        <input type="password"
                name="password"
                id="password"
                placeholder="비밀번호를 입력하세요">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
         <button type="submit">로그인</button>
     </form>
 

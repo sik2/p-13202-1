@@ -1,4 +1,4 @@
-package com.spring_mission_v2.security;
+package com.spring_mission_v2.global.security;
 
 import com.spring_mission_v2.member.entity.Member;
 import com.spring_mission_v2.member.repository.MemberRepository;
