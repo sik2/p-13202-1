@@ -1,7 +1,7 @@
 <div th:replace="~{fragments/header::siteHeader}"></div>
 
 <div>
-    <form action="/member/create" method="POST">
+    <form th:action="@{|/member/login|}" method="POST">
         <input type="text"
                name="username"
                id="username"
