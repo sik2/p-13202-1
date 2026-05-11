@@ -1,0 +1,8 @@
+<div th:insert="~{article_header :: header}"></div>
+
+<h1>게시글 등록</h1>
+<form th:action="@{/article/create}" method="post">
+    <input type="text" name="title" id="title">
+    <textarea name="content" id="content"  rows="10"></textarea>
+    <button type="submit">등록하기</button>
+</form>
