@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[linear-gradient(180deg,_#fff7ed_0%,_#fafaf9_55%,_#e7e5e4_100%)] text-stone-900">
+<main class="mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-6 sm:px-6 lg:px-8">
+    <div th:replace="~{fragments/header::siteHeader}"></div>
+
+    <section class="mx-auto mt-10 w-full max-w-3xl rounded-[2rem] border border-stone-200 bg-white/85 p-8 shadow-xl shadow-stone-200/70 backdrop-blur sm:p-10">
+        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-amber-600">Join</p>
+        <h1 class="mt-3 text-3xl font-black tracking-tight">명언 수집을 시작해보세요</h1>
+
+        <form th:action="@{|/member/create|}" th:object="${dto}" method="POST" class="mt-8 space-y-5">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div>
+                <label class="mb-2 block text-sm font-semibold text-stone-700">아이디</label>
+                <input type="text"
+                       th:field="*{username}"
+                       placeholder="아이디를 입력하세요"
+                       class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-5 py-4 outline-none transition placeholder:text-stone-400 focus:border-amber-400 focus:bg-white">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-semibold text-stone-700">비밀번호</label>
+                <input type="password"
+                       th:field="*{password}"
+                       placeholder="비밀번호를 입력하세요"
+                       class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-5 py-4 outline-none transition placeholder:text-stone-400 focus:border-amber-400 focus:bg-white">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-semibold text-stone-700">비밀번호 확인</label>
+                <input type="password"
+                       th:field="*{password_confirm}"
+                       placeholder="비밀번호를 한 번 더 입력하세요"
+                       class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-5 py-4 outline-none transition placeholder:text-stone-400 focus:border-amber-400 focus:bg-white">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-semibold text-stone-700">닉네임</label>
+                <input type="text"
+                       th:field="*{nickname}"
+                       placeholder="닉네임을 입력하세요"
+                       class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-5 py-4 outline-none transition placeholder:text-stone-400 focus:border-amber-400 focus:bg-white">
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+                <button type="submit"
+                        class="rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-stone-700">
+                    회원가입
+                </button>
+                <a href="/member/login"
+                   class="rounded-full border border-stone-300 px-6 py-3 text-sm font-semibold text-stone-700 transition hover:border-stone-900 hover:text-stone-900">
+                    로그인으로
+                </a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

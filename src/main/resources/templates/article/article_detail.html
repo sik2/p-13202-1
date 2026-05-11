@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>명언 상세</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[linear-gradient(160deg,_#fafaf9_0%,_#fef3c7_45%,_#e7e5e4_100%)] text-stone-900">
+<main class="mx-auto flex min-h-screen max-w-5xl flex-col px-4 py-6 sm:px-6 lg:px-8">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <section class="mt-8 rounded-[2rem] border border-stone-200 bg-white/85 p-8 shadow-xl shadow-stone-200/60 backdrop-blur sm:p-10">
+        <div class="flex flex-wrap items-center gap-3">
+            <span class="rounded-full bg-amber-100 px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Quote Detail</span>
+            <span class="text-sm text-stone-400" th:text="${#temporals.format(article.createDate, 'yyyy.MM.dd HH:mm')}"></span>
+        </div>
+
+        <blockquote class="mt-8 border-l-4 border-amber-400 pl-6 text-2xl font-bold leading-relaxed tracking-tight text-stone-900 sm:text-4xl"
+                    th:text="${article.content}"></blockquote>
+
+        <div class="mt-8 grid gap-4 rounded-3xl bg-stone-50 p-6 sm:grid-cols-2">
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-stone-400">명언 저자</p>
+                <p class="mt-2 text-xl font-bold text-stone-900" th:text="${article.author}"></p>
+            </div>
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-stone-400">등록자</p>
+                <p class="mt-2 text-xl font-bold text-stone-900" th:text="${article.member.nickname}"></p>
+            </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="/article/list"
+               class="rounded-full border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-stone-900 hover:text-stone-900">
+                목록으로
+            </a>
+
+            <th:block th:if="${loginUser != null and loginUser.id == article.member.id}">
+                <a th:href="@{|/article/modify/${article.id}|}"
+                   class="rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700">
+                    수정
+                </a>
+                <form th:action="@{|/article/delete/${article.id}|}" method="POST">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit"
+                            class="rounded-full bg-rose-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-rose-400">
+                        삭제
+                    </button>
+                </form>
+            </th:block>
+        </div>
+    </section>
+</main>
+</body>
+</html>
