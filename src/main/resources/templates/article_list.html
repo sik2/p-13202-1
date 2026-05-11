@@ -1,0 +1,27 @@
+<html layout:decorate="~{layout}">
+<div layout:fragment="content" class="container my-3">
+    <form th:action="@{/article/list}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}">
+        <button type="submit">검색</button>
+    </form>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>작성일시</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="article : ${articleList}">
+            <td th:text="${article.id}"></td>
+            <td>
+                <a th:href="@{|/article/detail/${article.id}|}" th:text="${article.title}"></a>
+            </td>
+            <td th:text="${#temporals.format(article.createDate, 'yyyy-MM-dd HH:mm')}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <a href="/article/create" sec:authorize="isAuthenticated()">등록</a>
+</div>
+</html>
