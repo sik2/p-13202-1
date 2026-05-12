@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.3/css/bootstrap.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.2.3/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+    <title>게시물 상세</title>
+</head>
+<body>
+<div th:replace="~{navbar :: navbar}"></div>
+
+<div class="container">
+    <h1>[[${article.id}]] 번 게시글 상세</h1>
+
+    <h2 th:text="${article.title}"></h2>
+    <p th:text="${article.content}"></p>
+    <div style="display:flex;">
+        <button th:if="${isOwner}" th:onclick="|location.href='@{/article/modify/{id}(id=${article.id})}'|">수정</button>
+        <form th:if="${isOwner}" th:action="@{/article/delete/{id}(id=${article.id})}" method="post" style="margin:0">
+            <button type="submit"
+                    onclick="return confirm('정말 삭제하시겠습니까?')">
+                삭제
+            </button>
+        </form>
+        <button onclick="location.href='/article/list'">목록</button>
+    </div>
+</div>
+</body>
+</html>
