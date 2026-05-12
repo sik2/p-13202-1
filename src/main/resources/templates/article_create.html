@@ -14,7 +14,7 @@
 <div class="container">
     <h2>게시물 작성</h2>
 
-    <form action="/article/create" method="post">
+    <form th:action="@{/article/create}" method="post">
         <div>
             <label for="title">제목</label>
             <input type="text"
