@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +34,7 @@
         </div>
 
         <div>
-            <button type="submit" class="submit-btn">게시물 등록</button>
+            <button sec:authorize="isAuthenticated()" type="submit" class="submit-btn">게시물 등록</button>
             <button type="button" class="cancel-btn" onclick="history.back()">취소</button>
         </div>
     </form>

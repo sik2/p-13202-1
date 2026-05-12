@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +34,7 @@
             </tr>
             </tbody>
         </table>
-        <button onclick="location.href='/article/create'">등록</button>
+        <button sec:authorize="isAuthenticated()" onclick="location.href='/article/create'">등록</button>
     </div>
 </div>
 </body>
