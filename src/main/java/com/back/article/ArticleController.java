@@ -19,9 +19,10 @@ public class ArticleController {
     private final UserService userService;
 
     @GetMapping("/list")
-    public String list(Model model) {
-        List<Article> articleList = articleService.findAll();
+    public String list(Model model, @RequestParam(value = "keyword", required = false) String keyword) {
+        List<Article> articleList = articleService.search(keyword);
         model.addAttribute(articleList);
+        model.addAttribute("keyword", keyword);
         return "article_list";
     }
 

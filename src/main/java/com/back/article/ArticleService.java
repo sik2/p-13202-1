@@ -30,6 +30,13 @@ public class ArticleService {
         return articleRepository.findAll();
     }
 
+    public List<Article> search(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            return findAll();
+        }
+        return articleRepository.search(keyword.trim());
+    }
+
     public Article findById(int id) {
         Optional<Article> article = articleRepository.findById(id);
         if (article.isPresent()) {
